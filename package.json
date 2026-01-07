@@ -1,0 +1,17 @@
+{
+  "name": "pleasepassthesalt",
+  "version": "1.0.0",
+  "description": "Anonymous relationship venting platform",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^10.7.1"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

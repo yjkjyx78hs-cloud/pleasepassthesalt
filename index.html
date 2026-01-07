@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PleasePassTheSalt.co - Sometimes the wrong words come out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Arvo:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --burnt-sienna: #C85A3F;
+            --deep-brown: #5D4037;
+            --cream: #F5E6D3;
+            --warm-amber: #D4934C;
+            --slate-gray: #6B7280;
+            --off-white: #FAFAF9;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: var(--cream);
+            color: var(--deep-brown);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(93, 64, 55, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--burnt-sienna);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--deep-brown);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--burnt-sienna);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        .hero-logo {
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        .hero h1 {
+            font-family: 'Arvo', serif;
+            font-size: 3.5rem;
+            color: var(--burnt-sienna);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: var(--slate-gray);
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Fredoka', sans-serif;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--burnt-sienna);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #B34D35;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(200, 90, 63, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--burnt-sienna);
+            border: 3px solid var(--burnt-sienna);
+        }
+
+        .btn-secondary:hover {
+            background: var(--burnt-sienna);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Featured Stories */
+        .featured-section {
+            background: white;
+            padding: 80px 40px;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Arvo', serif;
+            font-size: 2.5rem;
+            color: var(--burnt-sienna);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .story-card {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 30px;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .story-card:hover {
+            border-color: var(--burnt-sienna);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(93, 64, 55, 0.15);
+        }
+
+        .story-category {
+            display: inline-block;
+            background: var(--burnt-sienna);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .story-text {
+            color: var(--deep-brown);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 2px solid rgba(93, 64, 55, 0.1);
+        }
+
+        .story-author {
+            color: var(--slate-gray);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .story-likes {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--burnt-sienna);
+            font-weight: 600;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            background: var(--off-white);
+            padding: 80px 40px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .category-card:hover {
+            border-color: var(--burnt-sienna);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(93, 64, 55, 0.15);
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .category-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--burnt-sienna);
+            margin-bottom: 10px;
+        }
+
+        .category-description {
+            color: var(--slate-gray);
+            font-size: 0.95rem;
+        }
+
+        .category-count {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--deep-brown);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 50px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--slate-gray);
+            cursor: pointer;
+            padding: 5px 10px;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--burnt-sienna);
+        }
+
+        .modal h2 {
+            font-family: 'Arvo', serif;
+            font-size: 2.5rem;
+            color: var(--burnt-sienna);
+            margin-bottom: 20px;
+        }
+
+        .modal p {
+            color: var(--deep-brown);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* Submission Flow */
+        .submission-step {
+            display: none;
+        }
+
+        .submission-step.active {
+            display: block;
+        }
+
+        .method-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .method-btn {
+            padding: 40px 20px;
+            background: var(--cream);
+            border: 3px solid var(--burnt-sienna);
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .method-btn:hover {
+            background: var(--burnt-sienna);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .method-btn .icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .method-btn .label {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: 3px solid var(--burnt-sienna);
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        .char-counter {
+            text-align: right;
+            color: var(--slate-gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .record-button {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--burnt-sienna);
+            border: 5px solid white;
+            box-shadow: 0 0 0 5px var(--burnt-sienna);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .record-button:hover {
+            transform: scale(1.1);
+        }
+
+        .record-button.recording {
+            background: #EF4444;
+            box-shadow: 0 0 0 5px #EF4444, 0 0 30px rgba(239, 68, 68, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .review-box {
+            background: var(--cream);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--burnt-sienna);
+            margin: 30px 0;
+        }
+
+        .review-text {
+            color: var(--deep-brown);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--deep-brown);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 18px;
+            border: 2px solid var(--cream);
+            border-radius: 8px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--burnt-sienna);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-brown);
+            color: var(--cream);
+            padding: 60px 40px 40px;
+            text-align: center;
+        }
+
+        .footer-tagline {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--burnt-sienna);
+        }
+
+        .footer-copyright {
+            color: var(--slate-gray);
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero {
+                margin: 40px auto;
+                padding: 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .featured-section,
+            .categories-section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .method-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 30px 25px;
+            }
+
+            .modal h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo-text">PleasePassTheSalt.co</a>
+            <ul class="nav-links">
+                <li><a href="#browse">Browse</a></li>
+                <li><a href="#" onclick="openModal('submit-modal'); return false;">Share Your Story</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-logo">
+            <img src="final-logo.jpg" alt="PleasePassTheSalt.co" onerror="this.style.display='none'">
+        </div>
+        <h1>You're Not Alone<br>(But You Might Be Wrong)</h1>
+        <p class="tagline">Sometimes the wrong words come out—and then the argument starts.</p>
+        <div class="hero-buttons">
+            <a href="#browse" class="btn btn-primary">Read Stories</a>
+            <a href="#" onclick="openModal('submit-modal'); return false;" class="btn btn-secondary">Share Your Story</a>
+        </div>
+    </section>
+
+    <!-- Featured Stories -->
+    <section class="featured-section" id="browse">
+        <div class="section-container">
+            <h2 class="section-title">Today's Highlights</h2>
+            <div class="featured-grid">
+                <div class="story-card" onclick="openModal('story-1')">
+                    <span class="story-category">Unbelievable Chores</span>
+                    <p class="story-text">"I loaded the dishwasher exactly how she showed me last week. Apparently that was 'last week's way' and now there's a 'new system.' How was I supposed to know we rotated dishwasher strategies?!"</p>
+                    <div class="story-meta">
+                        <span class="story-author">Mike – Texas</span>
+                        <span class="story-likes">❤️ 234</span>
+                    </div>
+                </div>
+
+                <div class="story-card" onclick="openModal('story-2')">
+                    <span class="story-category">The Wrong Thing to Say</span>
+                    <p class="story-text">"She asked if the dress made her look fat. I said 'No, you look great!' She said 'You hesitated.' I didn't hesitate! Or did I? Now I'm questioning my own timeline of events."</p>
+                    <div class="story-meta">
+                        <span class="story-author">Jake – California</span>
+                        <span class="story-likes">❤️ 512</span>
+                    </div>
+                </div>
+
+                <div class="story-card" onclick="openModal('story-3')">
+                    <span class="story-category">Silent Treatment</span>
+                    <p class="story-text">"I asked what's wrong. She said 'nothing.' I said 'okay' and went back to watching the game. Apparently 'nothing' means 'everything' and I should have known that. We're on day three of silence."</p>
+                    <div class="story-meta">
+                        <span class="story-author">Dan – Florida</span>
+                        <span class="story-likes">❤️ 389</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="openCategory('chores')">
+                    <span class="category-icon">🧽</span>
+                    <h3 class="category-name">Unbelievable Chores</h3>
+                    <p class="category-description">From loading the dishwasher wrong to folding towels incorrectly</p>
+                    <p class="category-count">147 stories</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('silent')">
+                    <span class="category-icon">🤐</span>
+                    <h3 class="category-name">Silent Treatment</h3>
+                    <p class="category-description">When words stop working and silence speaks volumes</p>
+                    <p class="category-count">203 stories</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('holiday')">
+                    <span class="category-icon">🦃</span>
+                    <h3 class="category-name">Holiday Drama</h3>
+                    <p class="category-description">Family gatherings gone wrong and seasonal stress</p>
+                    <p class="category-count">98 stories</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('wrong-words')">
+                    <span class="category-icon">🙊</span>
+                    <h3 class="category-name">The Wrong Thing to Say</h3>
+                    <p class="category-description">Foot-in-mouth moments and accidental offenses</p>
+                    <p class="category-count">312 stories</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('date-night')">
+                    <span class="category-icon">🍷</span>
+                    <h3 class="category-name">Date Night Disasters</h3>
+                    <p class="category-description">Plans that backfired and romantic missteps</p>
+                    <p class="category-count">156 stories</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('miscommunication')">
+                    <span class="category-icon">💬</span>
+                    <h3 class="category-name">Miscommunication Mayhem</h3>
+                    <p class="category-description">What you meant vs. what they heard</p>
+                    <p class="category-count">267 stories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Story Modal -->
+    <div class="modal-overlay" id="submit-modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('submit-modal')">&times;</button>
+            
+            <!-- Step 1: Method Selection -->
+            <div class="submission-step active" id="step-method">
+                <h2>Get It Off Your Chest</h2>
+                <p>Your story is 100% anonymous. We'll clean up any names and make sure you're comfortable before it goes live.</p>
+                
+                <div class="method-selection">
+                    <div class="method-btn" onclick="selectMethod('voice')">
+                        <span class="icon">🎤</span>
+                        <span class="label">Record Your Rant</span>
+                    </div>
+                    <div class="method-btn" onclick="selectMethod('text')">
+                        <span class="icon">⌨️</span>
+                        <span class="label">Type Your Rant</span>
+                    </div>
+                </div>
+                
+                <p style="color: var(--slate-gray); font-size: 0.9rem; text-align: center;">
+                    Keep it around 30 seconds (or about 100 words)
+                </p>
+            </div>
+
+            <!-- Step 2a: Voice Recording -->
+            <div class="submission-step" id="step-voice">
+                <h2>Record Your Rant</h2>
+                <p>Tap to start recording. Let it all out—we'll find the best 30 seconds.</p>
+                
+                <div class="record-button" id="record-btn" onclick="toggleRecording()">
+                    <span id="record-icon">🎤</span>
+                </div>
+                <p style="text-align: center; color: var(--slate-gray); font-size: 1.1rem;" id="record-timer">00:00</p>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-secondary" onclick="goToStep('step-method')" style="margin-right: 10px;">Back</button>
+                    <button class="btn btn-primary" onclick="goToStep('step-review')" id="voice-continue" disabled>Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 2b: Text Input -->
+            <div class="submission-step" id="step-text">
+                <h2>Type Your Rant</h2>
+                <p>Tell us what happened. Keep it around 100 words—just like a 30-second rant.</p>
+                
+                <textarea class="text-input" id="story-text" placeholder="I can't believe what just happened..." maxlength="600" oninput="updateCharCount()"></textarea>
+                <div class="char-counter"><span id="char-count">0</span> / 600 characters</div>
+                
+                <p style="color: var(--slate-gray); font-size: 0.9rem; margin-bottom: 20px;">
+                    Don't worry about names—we'll remove them automatically.
+                </p>
+                
+                <div style="text-align: center;">
+                    <button class="btn btn-secondary" onclick="goToStep('step-method')" style="margin-right: 10px;">Back</button>
+                    <button class="btn btn-primary" onclick="processText()" id="text-continue">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Review & Approval -->
+            <div class="submission-step" id="step-review">
+                <h2>Here's How Your Story Will Appear</h2>
+                <p>We've cleaned up any identifying information. Review it and make any changes.</p>
+                
+                <div class="review-box">
+                    <p class="review-text" id="review-text">Your anonymized story will appear here...</p>
+                </div>
+
+                <div class="form-group">
+                    <label>What category best fits your story?</label>
+                    <select id="category-select">
+                        <option value="">Select a category...</option>
+                        <option value="chores">Unbelievable Chores</option>
+                        <option value="silent">Silent Treatment</option>
+                        <option value="holiday">Holiday Drama</option>
+                        <option value="wrong-words">The Wrong Thing to Say</option>
+                        <option value="date-night">Date Night Disasters</option>
+                        <option value="miscommunication">Miscommunication Mayhem</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="include-name">
+                    <label for="include-name">Include my first name and location (optional)</label>
+                </div>
+
+                <div id="name-fields" style="display: none;">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="first-name" placeholder="Your first name">
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <select id="location">
+                            <option value="">Select state/province...</option>
+                            <option value="AL">Alabama</option>
+                            <option value="CA">California</option>
+                            <option value="FL">Florida</option>
+                            <option value="NY">New York</option>
+                            <option value="TX">Texas</option>
+                            <!-- Add more states as needed -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="legal-agree" required>
+                    <label for="legal-agree">I confirm that I am 18+ and take responsibility for my content. PleasePassTheSalt.co is not liable for user-submitted stories.</label>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-secondary" onclick="goBackFromReview()" style="margin-right: 10px;">Edit</button>
+                    <button class="btn btn-primary" onclick="goToStep('step-return')" id="publish-btn">Publish My Story</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Return Story Option -->
+            <div class="submission-step" id="step-return">
+                <h2>Want to Hear From Someone Who Gets It?</h2>
+                <p>We can send you one similar story from our community. It might help you feel less alone—or at least make you laugh.</p>
+                
+                <div class="form-group">
+                    <label>How should we send it?</label>
+                    <select id="return-method" onchange="toggleReturnFields()">
+                        <option value="none">No thanks</option>
+                        <option value="email">Email</option>
+                        <option value="sms">Text Message</option>
+                    </select>
+                </div>
+
+                <div id="return-contact" style="display: none;">
+                    <div class="form-group">
+                        <label id="contact-label">Email Address</label>
+                        <input type="text" id="contact-info" placeholder="">
+                    </div>
+                    <p style="color: var(--slate-gray); font-size: 0.85rem;">
+                        We'll only use this to send you one story. No spam, no account creation, no marketing. Promise.
+                    </p>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-primary" onclick="submitStory()">Complete Submission</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Confirmation -->
+            <div class="submission-step" id="step-confirmation">
+                <h2>Your Story is Live! 🎉</h2>
+                <p style="font-size: 1.2rem;">Thanks for sharing. You're helping others feel less alone.</p>
+                
+                <div style="background: var(--cream); padding: 25px; border-radius: 12px; margin: 30px 0; text-align: center;">
+                    <p style="font-weight: 600; margin-bottom: 10px;">Share your story:</p>
+                    <p style="color: var(--burnt-sienna); font-family: monospace; word-break: break-all;">pleasepassthesalt.co/story/abc123</p>
+                    <button class="btn btn-secondary" onclick="copyLink()" style="margin-top: 15px;">Copy Link</button>
+                </div>
+
+                <p id="return-confirmation" style="color: var(--slate-gray); text-align: center; display: none;">
+                    We'll send you a matched story within 24 hours.
+                </p>
+
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-primary" onclick="closeModal('submit-modal'); resetForm();">Read Similar Stories</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="about">
+        <p class="footer-tagline">"Sometimes the wrong words come out—and then the argument starts"</p>
+        <div class="footer-links">
+            <a href="#browse">Browse Stories</a>
+            <a href="#" onclick="openModal('submit-modal'); return false;">Share Your Story</a>
+            <a href="#">About</a>
+            <a href="#">Community Feedback</a>
+            <a href="#">Support Us</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <p class="footer-copyright">© 2025 PleasePassTheSalt.co • You're not alone (but you might be wrong)</p>
+    </footer>
+
+    <script>
+        // Modal Management
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Submission Flow
+        let currentMethod = '';
+        let recordingInterval;
+        let recordingSeconds = 0;
+        let isRecording = false;
+
+        function goToStep(stepId) {
+            document.querySelectorAll('.submission-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(stepId).classList.add('active');
+        }
+
+        function selectMethod(method) {
+            currentMethod = method;
+            if (method === 'voice') {
+                goToStep('step-voice');
+            } else {
+                goToStep('step-text');
+            }
+        }
+
+        function toggleRecording() {
+            const btn = document.getElementById('record-btn');
+            const icon = document.getElementById('record-icon');
+            const continueBtn = document.getElementById('voice-continue');
+            
+            if (!isRecording) {
+                // Start recording
+                isRecording = true;
+                btn.classList.add('recording');
+                icon.textContent = '⏹️';
+                recordingSeconds = 0;
+                
+                recordingInterval = setInterval(() => {
+                    recordingSeconds++;
+                    const mins = Math.floor(recordingSeconds / 60);
+                    const secs = recordingSeconds % 60;
+                    document.getElementById('record-timer').textContent = 
+                        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                    
+                    if (recordingSeconds >= 180) { // 3 minute max
+                        toggleRecording();
+                    }
+                }, 1000);
+            } else {
+                // Stop recording
+                isRecording = false;
+                btn.classList.remove('recording');
+                icon.textContent = '🎤';
+                clearInterval(recordingInterval);
+                continueBtn.disabled = false;
+                
+                // Simulate processing
+                document.getElementById('review-text').textContent = 
+                    "I can't believe I got in trouble for how I loaded the dishwasher. Apparently there's a 'system' now that I wasn't informed about. The plates go in a certain way, the cups have designated spots, and don't even get me started on the silverware arrangement. I thought I was being helpful!";
+            }
+        }
+
+        function updateCharCount() {
+            const text = document.getElementById('story-text').value;
+            document.getElementById('char-count').textContent = text.length;
+        }
+
+        function processText() {
+            const text = document.getElementById('story-text').value;
+            if (text.length < 50) {
+                alert('Please write at least 50 characters to tell your story.');
+                return;
+            }
+            
+            // Simulate name anonymization
+            let cleaned = text;
+            // Simple name detection (would be more sophisticated in production)
+            cleaned = cleaned.replace(/\b[A-Z][a-z]+\b/g, match => {
+                if (['I', 'The', 'A', 'An'].includes(match)) return match;
+                return 'my partner';
+            });
+            
+            document.getElementById('review-text').textContent = cleaned;
+            goToStep('step-review');
+        }
+
+        function goBackFromReview() {
+            if (currentMethod === 'voice') {
+                goToStep('step-voice');
+            } else {
+                goToStep('step-text');
+            }
+        }
+
+        // Toggle optional name fields
+        document.getElementById('include-name')?.addEventListener('change', function() {
+            document.getElementById('name-fields').style.display = 
+                this.checked ? 'block' : 'none';
+        });
+
+        function toggleReturnFields() {
+            const method = document.getElementById('return-method').value;
+            const contactDiv = document.getElementById('return-contact');
+            const label = document.getElementById('contact-label');
+            const input = document.getElementById('contact-info');
+            
+            if (method === 'none') {
+                contactDiv.style.display = 'none';
+            } else {
+                contactDiv.style.display = 'block';
+                if (method === 'email') {
+                    label.textContent = 'Email Address';
+                    input.placeholder = 'your@email.com';
+                    input.type = 'email';
+                } else {
+                    label.textContent = 'Phone Number';
+                    input.placeholder = '(555) 123-4567';
+                    input.type = 'tel';
+                }
+            }
+        }
+
+        function submitStory() {
+            const returnMethod = document.getElementById('return-method').value;
+            
+            // Show confirmation based on whether they want a return story
+            if (returnMethod !== 'none') {
+                document.getElementById('return-confirmation').style.display = 'block';
+            }
+            
+            goToStep('step-confirmation');
+        }
+
+        function copyLink() {
+            // In production, this would copy the actual link
+            alert('Link copied to clipboard!');
+        }
+
+        function resetForm() {
+            document.getElementById('story-text').value = '';
+            document.getElementById('char-count').textContent = '0';
+            recordingSeconds = 0;
+            document.getElementById('record-timer').textContent = '00:00';
+            document.getElementById('voice-continue').disabled = true;
+            goToStep('step-method');
+        }
+
+        function openCategory(category) {
+            alert(`Opening ${category} category - this would show all stories in this category`);
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal(this.id);
+                }
+            });
+        });
+
+        // Validate publish button
+        document.getElementById('legal-agree')?.addEventListener('change', function() {
+            const category = document.getElementById('category-select').value;
+            document.getElementById('publish-btn').disabled = !this.checked || !category;
+        });
+
+        document.getElementById('category-select')?.addEventListener('change', function() {
+            const legal = document.getElementById('legal-agree').checked;
+            document.getElementById('publish-btn').disabled = !this.value || !legal;
+        });
+    </script>
+
+    <!-- Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, limit, doc, increment, updateDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDcFgLU7baN3NptNFcv3NgwL6jHgKi_BCI",
+            authDomain: "pleasepassthesalt-b576f.firebaseapp.com",
+            projectId: "pleasepassthesalt-b576f",
+            storageBucket: "pleasepassthesalt-b576f.firebasestorage.app",
+            messagingSenderId: "428427794188",
+            appId: "1:428427794188:web:c0b813ff76277900785b29",
+            measurementId: "G-QSV99WXS68"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Category name mapping
+        function getCategoryName(category) {
+            const names = {
+                'chores': 'Unbelievable Chores',
+                'silent': 'Silent Treatment',
+                'holiday': 'Holiday Drama',
+                'wrong-words': 'The Wrong Thing to Say',
+                'date-night': 'Date Night Disasters',
+                'miscommunication': 'Miscommunication Mayhem'
+            };
+            return names[category] || category;
+        }
+
+        // Load real stories from Firebase
+        async function loadStories() {
+            try {
+                const storiesQuery = query(
+                    collection(db, 'stories'),
+                    where('status', '==', 'approved'),
+                    orderBy('submittedAt', 'desc'),
+                    limit(10)
+                );
+                
+                const querySnapshot = await getDocs(storiesQuery);
+                const storiesContainer = document.querySelector('.featured-grid');
+                
+                // Only clear and reload if we have stories
+                if (!querySnapshot.empty) {
+                    storiesContainer.innerHTML = ''; // Clear sample stories
+                    
+                    querySnapshot.forEach((doc) => {
+                        const story = doc.data();
+                        const storyCard = document.createElement('div');
+                        storyCard.className = 'story-card';
+                        storyCard.onclick = () => viewStoryDetail(doc.id, story);
+                        
+                        storyCard.innerHTML = `
+                            <span class="story-category">${getCategoryName(story.category)}</span>
+                            <p class="story-text">${story.text}</p>
+                            <div class="story-meta">
+                                <span class="story-author">${story.authorName ? story.authorName + (story.authorLocation ? ' – ' + story.authorLocation : '') : 'Anonymous'}</span>
+                                <span class="story-likes">❤️ ${story.likes || 0}</span>
+                            </div>
+                        `;
+                        storiesContainer.appendChild(storyCard);
+                    });
+                } else {
+                    console.log('No approved stories yet - showing sample stories');
+                }
+            } catch (error) {
+                console.error('Error loading stories:', error);
+                console.log('Showing sample stories due to error');
+            }
+        }
+
+        // View story detail
+        function viewStoryDetail(storyId, story) {
+            alert(`Story: ${story.text}\n\nCategory: ${getCategoryName(story.category)}\nLikes: ${story.likes || 0}`);
+        }
+
+        // Load category counts
+        async function loadCategoryCounts() {
+            try {
+                const categories = [
+                    { id: 'chores', name: 'Unbelievable Chores' },
+                    { id: 'silent', name: 'Silent Treatment' },
+                    { id: 'holiday', name: 'Holiday Drama' },
+                    { id: 'wrong-words', name: 'The Wrong Thing to Say' },
+                    { id: 'date-night', name: 'Date Night Disasters' },
+                    { id: 'miscommunication', name: 'Miscommunication Mayhem' }
+                ];
+
+                for (const category of categories) {
+                    const q = query(
+                        collection(db, 'stories'),
+                        where('status', '==', 'approved'),
+                        where('category', '==', category.id)
+                    );
+                    
+                    const querySnapshot = await getDocs(q);
+                    const count = querySnapshot.size;
+                    
+                    // Update count in the UI (this would need to find the right category card)
+                    console.log(`${category.name}: ${count} stories`);
+                }
+            } catch (error) {
+                console.error('Error loading category counts:', error);
+            }
+        }
+
+        // Basic anonymization function
+        function anonymizeText(text) {
+            let anonymized = text;
+            
+            // Replace potential names with generic terms
+            // This is a basic version - keeps first sentence capitalization
+            anonymized = anonymized.replace(/\b(?!I|The|A|An|But|So|And|Or|When|Where|Why|How|What|That|This|It|He|She|They|We|You|My|Your|His|Her|Their|Our)\b([A-Z][a-z]+)\b/g, 'my partner');
+            
+            // Replace identifying information
+            anonymized = anonymized.replace(/\b\d{3}-\d{3}-\d{4}\b/g, '[phone number]');
+            anonymized = anonymized.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g, '[email]');
+            anonymized = anonymized.replace(/\b\d{1,5}\s\w+\s(?:Street|St|Avenue|Ave|Road|Rd|Lane|Ln|Drive|Dr|Court|Ct)\b/gi, '[address]');
+            
+            return anonymized;
+        }
+
+        // Override the submitStory function to use Firebase
+        window.submitStoryToFirebase = async function() {
+            const category = document.getElementById('category-select').value;
+            const text = document.getElementById('review-text').textContent;
+            const returnMethod = document.getElementById('return-method').value;
+            const legalAgreed = document.getElementById('legal-agree').checked;
+            
+            if (!category || !legalAgreed) {
+                alert('Please select a category and agree to terms');
+                return;
+            }
+            
+            const storyData = {
+                text: text,
+                category: category,
+                submittedAt: new Date().toISOString(),
+                status: 'pending',
+                likes: 0,
+                reports: 0
+            };
+            
+            // Add optional fields
+            if (document.getElementById('include-name').checked) {
+                const firstName = document.getElementById('first-name').value;
+                const location = document.getElementById('location').value;
+                if (firstName) storyData.authorName = firstName;
+                if (location) storyData.authorLocation = location;
+            }
+            
+            if (returnMethod === 'email') {
+                storyData.returnStoryEmail = document.getElementById('contact-info').value;
+            } else if (returnMethod === 'sms') {
+                storyData.returnStorySMS = document.getElementById('contact-info').value;
+            }
+            
+            try {
+                // Show loading state
+                const publishBtn = document.getElementById('publish-btn');
+                const originalText = publishBtn.textContent;
+                publishBtn.textContent = 'Submitting...';
+                publishBtn.disabled = true;
+                
+                const docRef = await addDoc(collection(db, 'stories'), storyData);
+                console.log('Story submitted successfully:', docRef.id);
+                
+                if (returnMethod !== 'none') {
+                    document.getElementById('return-confirmation').style.display = 'block';
+                }
+                
+                // Go to confirmation step
+                document.querySelectorAll('.submission-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                document.getElementById('step-confirmation').classList.add('active');
+                
+            } catch (error) {
+                console.error('Error submitting story:', error);
+                alert('Error submitting story. Please try again. Error: ' + error.message);
+                publishBtn.textContent = originalText;
+                publishBtn.disabled = false;
+            }
+        };
+
+        // Update the publish button to use Firebase
+        document.addEventListener('DOMContentLoaded', function() {
+            const publishBtn = document.getElementById('publish-btn');
+            if (publishBtn) {
+                // Remove old onclick and add new one
+                publishBtn.onclick = function() {
+                    window.submitStoryToFirebase();
+                };
+            }
+        });
+
+        // Load stories when page loads
+        window.addEventListener('load', function() {
+            console.log('Firebase initialized successfully');
+            loadStories();
+            loadCategoryCounts();
+        });
+    </script>
+</body>
+</html>
